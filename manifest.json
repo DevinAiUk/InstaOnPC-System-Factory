@@ -1,0 +1,113 @@
+{
+  "base_commit": "68431bde9b35c6e7899e716739837ad2a22991ba",
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "0ed740b1d9a7ca256f4c0a01bc7b1f3e3c9f85ce6c7f5a63c1b23eb73939ff78"
+    },
+    {
+      "path": "docs/TOOLS-MCP-VERIFICATION.md",
+      "sha256": "72791d24e22516e94b7bf57a72262d61a53f7171e2517e6af0966c84c8d66189"
+    },
+    {
+      "path": "docs/TOOLS-MCP.md",
+      "sha256": "e7de195c4c31b0ec5467248e547c385030c7d09df1833bdf059d5c96ec0308d2"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "4e310bb2d3bb6ee4037bbcc3c8795772cb6b0e2640f771ba6b4d3245b9a4fa2d"
+    },
+    {
+      "path": "package.json",
+      "sha256": "dedc91d292b478c8ea7a15b1cb030e88f2cb37ba746940be099ea4fc1a1c3d5c"
+    },
+    {
+      "path": "src/app/api/mcp/message/route.ts",
+      "sha256": "e2572ecabf1130734e5621f77c6e2162c8e7a784816e96eef9475c345ec0f61c"
+    },
+    {
+      "path": "src/app/api/mcp/route.ts",
+      "sha256": "6705d7e7d8a313969ef85397d3ab8b9565d1e6c0200ac2c32bc6995738c6542e"
+    },
+    {
+      "path": "src/app/api/tools/assess-lead/route.ts",
+      "sha256": "56c66e2a4d81e791ca1a32fbba36a65515f86c986d855d5cff1eff4a6cfd512b"
+    },
+    {
+      "path": "src/app/api/tools/generate-campaign/route.ts",
+      "sha256": "576678f34970b68594c5bff976a6483b1f156565752822b1333eb64bd65ede3d"
+    },
+    {
+      "path": "src/app/api/tools/list-campaigns/route.ts",
+      "sha256": "5cbb9144a67dd4d34e38ed392bccfea71165955e365283bda67474855d68b527"
+    },
+    {
+      "path": "src/app/api/tools/lookup-business/route.ts",
+      "sha256": "d97a0bb3d718a270c847e7f2bc6e161771971cabf8c246b90b834520e90bdd24"
+    },
+    {
+      "path": "src/lib/mcp/gateway.ts",
+      "sha256": "1fb4bdf5ebbf71550c1775c108bfac6d0624a2af24028f6e59676c616cb52282"
+    },
+    {
+      "path": "src/lib/mcp/server.ts",
+      "sha256": "940c41b9ce168567254da67748d24c8b01b9b0e0d4cd3d701b6338b1bba25f0f"
+    },
+    {
+      "path": "src/lib/mcp/sessions.ts",
+      "sha256": "1c9452af0d7154075e62728c8f1dd040118d04dfd21970f82962ff2d25bdd199"
+    },
+    {
+      "path": "src/lib/mcp/transport.ts",
+      "sha256": "4b23e15e98832b72cb374c748c24401d9aee51a1ef51a3110cbb03afc66b229b"
+    },
+    {
+      "path": "src/lib/tools/auth.ts",
+      "sha256": "2d0cff3a0ff8fa03e68fb5a14ee27fe5d843253862d04fd2d047c6a3ba22a682"
+    },
+    {
+      "path": "src/lib/tools/http.ts",
+      "sha256": "fd13592603af61a2e1a51ff6cb12670a17ddac5dab4ff7875a61dfb9f4fd45a6"
+    },
+    {
+      "path": "src/lib/tools/lookup.ts",
+      "sha256": "1067436ce59859b7d2e6a97177aab21fbf6f6c2a972d1160e8a066acc5fc8488"
+    },
+    {
+      "path": "src/lib/tools/schemas.ts",
+      "sha256": "25f1368557b373eb0427ed581ee05eb64912931f8ad84a558953f23464cad561"
+    },
+    {
+      "path": "src/lib/tools/services.ts",
+      "sha256": "eac173fba959d8867c3a2bf6d272a1f57ccdf363d7a00bf0b99342d089c9f680"
+    },
+    {
+      "path": "src/middleware.ts",
+      "sha256": "28ae39cd7fc91fd88aedd0aecd7bbe223e665988cc810a11c49a34e60f4d9c8d"
+    },
+    {
+      "path": "tests/fixtures/mcp-worker.ts",
+      "sha256": "0ac7d526ba61b31231f782eb9c02c2bd42c451108fc6a596acde41cb81839015"
+    },
+    {
+      "path": "tests/mcp.test.ts",
+      "sha256": "f8e8f569630738cdf79cecd7e6f08015f87b2686481cf6e6d167706b57b6f633"
+    },
+    {
+      "path": "tests/tools-api.test.ts",
+      "sha256": "cf6fae293b2cf2287743a0c3afa0728363f5acf13f9d3d7d07fa8dd641c3e77a"
+    },
+    {
+      "path": "tests/worker-integration.test.ts",
+      "sha256": "adc6407610e39bff892c6545a6ac37981d5b32967f8078a2631314e71ac976d4"
+    },
+    {
+      "path": "workers/mcp/index.ts",
+      "sha256": "bcaf6fb4bcc99f2b8b4d1044202c26760a364b7b5085380f47f723ae233bfd79"
+    },
+    {
+      "path": "workers/mcp/wrangler.jsonc",
+      "sha256": "e88e7d6eca0390c09bdc578275f63194276ff8cc734edb37f4c63c6d7efc5c81"
+    }
+  ]
+}

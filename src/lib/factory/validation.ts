@@ -25,7 +25,7 @@ export const intakeSchema = z.object({
   reviewScore: z.string().max(100).optional(),
   reviewSummary: z.string().max(3000).optional(),
   reviewSource: z.string().max(1000).optional(),
-  socials: z.record(z.string().max(1000)).optional(),
+  socials: z.record(z.string(), z.string().max(1000)).optional(),
   teamSize: z.string().optional(),
   businessHours: z.string().optional(),
 });

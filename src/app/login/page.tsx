@@ -26,7 +26,7 @@ export default function LoginPage() {
         setStatus("");
       } else {
         setStatus("Success! Redirecting...");
-        router.push("/");
+        window.location.href = "/";
       }
     } catch (err: any) {
       console.error(err);
@@ -49,7 +49,7 @@ export default function LoginPage() {
         if (signUpError.message?.includes("already exists")) {
           setStatus("Demo account exists. Signing in...");
         } else {
-          setError(signUpError.message);
+          setError(signUpError.message || "Sign up failed");
           setStatus("");
           return;
         }
@@ -60,11 +60,11 @@ export default function LoginPage() {
         password: "DemoUser!2026",
       });
       if (signInError) {
-        setError(signInError.message);
+        setError(signInError.message || "Sign in failed");
         setStatus("");
       } else {
         setStatus("Success! Redirecting...");
-        router.push("/");
+        window.location.href = "/";
       }
     } catch (err: any) {
       console.error(err);

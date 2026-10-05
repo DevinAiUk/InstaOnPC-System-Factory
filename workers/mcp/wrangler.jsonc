@@ -1,0 +1,10 @@
+{
+  "name": "instaonpc-factory-mcp-sessions",
+  "main": "index.ts",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  "workers_dev": false,
+  "durable_objects": {"bindings": [{"name": "FACTORY_MCP", "class_name": "FactoryMcpSession"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["FactoryMcpSession"]}],
+  "d1_databases": [{"binding": "DB", "database_name": "REPLACE_WITH_FACTORY_DATABASE_NAME", "database_id": "REPLACE_WITH_FACTORY_DATABASE_ID"}]
+}

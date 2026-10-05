@@ -5,7 +5,7 @@ if (!process.env.NEON_AUTH_SECRET) {
 }
 
 export const auth = createNeonAuth({
-  baseUrl: process.env.NEXT_PUBLIC_NEON_AUTH_URL,
+  baseUrl: process.env.NEXT_PUBLIC_NEON_AUTH_URL || "",
   cookies: {
     secret: process.env.NEON_AUTH_SECRET
   }
