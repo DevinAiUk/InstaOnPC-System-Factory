@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -19,4 +19,12 @@ for (const directory of [
   process.env.MINIFLARE_REGISTRY_PATH,
 ]) {
   mkdirSync(directory, { recursive: true });
+}
+
+// Mirror local .env.local into dist/server/.dev.vars so `wrangler dev --config dist/server/wrangler.json --local`
+// populates process.env (e.g. NEON_AUTH_SECRET, NEXT_PUBLIC_NEON_AUTH_URL, DATABASE_URL) inside the Worker.
+const envLocalPath = path.join(projectRoot, ".env.local");
+const distServerDir = path.join(projectRoot, "dist", "server");
+if (existsSync(envLocalPath) && existsSync(distServerDir)) {
+  copyFileSync(envLocalPath, path.join(distServerDir, ".dev.vars"));
 }
