@@ -4,6 +4,7 @@ node_modules/
 # Next.js build output
 .next/
 .next-dev/
+.next-native/
 out/
 
 # local runtime data
@@ -34,3 +35,7 @@ pnpm-debug.log*
 dist/
 .env*
 !.env.example
+
+Library/
+unsloth-tmp/
+docx_edit.py

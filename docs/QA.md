@@ -4,10 +4,10 @@
 
 - Production Next.js build compiles all requested page and API routes.
 - TypeScript checks enforce the page, generator, repository and API contracts.
-- 13 automated tests cover exact weighted scores; complete demo projects; business-specific generation; persistent state; locked fact rejection; one-module regeneration; approval guards for promises, credentials and field mappings; source linkage; humanization literal preservation; ZIP contents/checksums; CSV formula escaping; public-address rejection; mock-adapter side-effect blocking; API actions, stale versions and downloads; same-host CSRF behind a proxy; and production authentication fail-closed behavior.
+- Current commands and measured test counts are recorded in [launch gate verification](LAUNCH-GATE-VERIFICATION.md). The historical count of 13 is retired. Existing suites cover factory behavior, campaign validation, exports, machine APIs, auth, and local Worker integration; read each test's assertions rather than treating its name as proof of coverage.
 - Every exported file listed in SHA256SUMS is read back from the generated ZIP and its hash verified. Eight SKILL.md files are required.
 
-## Browser verification
+## Historical browser verification (not a current authenticated launch pass)
 
 - Viewed the desktop dashboard and checked its source/project counts and clear demo labels.
 - Completed a fictional client intake through all four wizard steps and verified the resulting project and its generated drafts.
@@ -16,7 +16,7 @@
 - Opened the Opportunity Board and its rationale drawer, checking required inputs, assumptions, risks, review needs and measurement definition.
 - Inspected the Export Center and its draft acknowledgment/download controls.
 
-Browser testing found a reverse-proxy origin mismatch that rejected legitimate local intake submissions. The middleware now compares the browser's Origin host against the request Host; automated tests verify that foreign origins still fail.
+The old reverse-proxy/Basic-auth middleware observations do not describe the current Neon middleware. They do not establish current CSRF protection or authenticated production browser coverage. Re-run the launch checklist against the real private deployment and real login flow before marking that gate complete.
 
 ## Limits
 

@@ -7,6 +7,9 @@ import type { FactoryProject, FactoryAsset } from "./model";
 import { makeAssets, recommendations } from "./generate";
 import type { Project } from "../types";
 export function dataFile() {
+  if (process.env.NODE_ENV === "production" || process.env.FACTORY_HOST === "sites" || process.env.VERCEL) {
+    throw new Error("Durable storage is required on hosted deployments; the local filesystem adapter is disabled.");
+  }
   return (
     process.env.FACTORY_DATA_PATH ||
     path.join(process.cwd(), ".factory-data", "workspace.json")

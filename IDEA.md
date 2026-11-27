@@ -1,1 +1,1 @@
-use readme.md as init
+@instaonpc-writer @codemaster @posio /cwo /aihumanizer

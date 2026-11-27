@@ -4,6 +4,8 @@ export default async function middleware(request:NextRequest, _event?:NextFetchE
   const path=request.nextUrl.pathname;
   if(path==='/api/tools'||path.startsWith('/api/tools/')||path==='/api/mcp'||path.startsWith('/api/mcp/'))
     return await machineAuthorized(request)?NextResponse.next():unauthorized();
+  if(path==='/api/auth/sign-up'||path.startsWith('/api/auth/sign-up/'))
+    return Response.json({error:'Public registration is disabled'}, {status:403,headers:{'Cache-Control':'no-store'}});
   if (path.startsWith('/api/auth')) return NextResponse.next();
   if (process.env.FACTORY_HOST === 'sites') return NextResponse.next();
   const {auth} = await import('@/lib/auth');

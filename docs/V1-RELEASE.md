@@ -22,6 +22,8 @@ Existing Neon project persistence remains available when `DATABASE_URL` is suppl
 
 Outside Sites, configure Neon Auth (`NEXT_PUBLIC_NEON_AUTH_URL` and `NEON_AUTH_SECRET`) and durable storage. The campaign features require D1 in this release; the original Next/Neon route is not a drop-in deployment target for campaign APIs.
 
+**Standalone launch remains blocked:** the application currently verifies a Neon session but does not restrict it to the designated operator. Disable signup at the Neon provider as well as the application proxy; blocking the proxy alone cannot prevent direct provider signup. Remove or disable any previously created shared demo account. The default Worker build contains a placeholder D1 ID and must not be deployed unchanged. Verify access and durable storage on the actual target before launch.
+
 ## Required connections and launch gates
 
 - `OPENAI_API_KEY`: a server-side secret. Enable OpenAI Developers to provision one securely, or use the host's secret settings. Never enter it in lead inputs, source control or chat. Until configured, generation, research and chat return clear connection-required errors. The fictional example is labeled and never presented as an AI call.
@@ -71,9 +73,9 @@ The three visible architecture subsystems are Local Visibility, Supervised AI Fr
 
 ## Verification
 
-- TypeScript compilation and 21 unit/API tests.
-- Production Worker build.
-- Built-runtime HTTP checks: dashboard and campaign rendering, project routes, durable demo seeding, campaign batch save/read, missing-key error state, ingestion deduplication, disallowed outbound URL rejection, chatbot configuration state, and workspace search.
+- Current commands, counts, and blockers are recorded in [launch gate verification](LAUNCH-GATE-VERIFICATION.md). The historical count of 21 is not the current suite count.
+- Verify both production build paths separately: `npm run build` (Worker/Vinext) and `npm run build:next` (Next.js). Compilation does not prove deployed bindings or private access.
+- `scripts/verify-runtime.mjs` describes built-Worker HTTP checks, but its presence is not evidence of a successful current run. It requires an actual Worker artifact and isolated local D1 state. Do not run it against an unverified target or with live provider credentials.
 - Original factory tests cover fact locks, selective regeneration, approvals, CSV formula protection, ZIP checksums, and draft-only mock adapters.
 - No authenticated browser visual review or live OpenAI/CRM provider test has been claimed.
 

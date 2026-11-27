@@ -10,7 +10,9 @@ The delivered application runs as a single-operator Next.js workspace. Its defau
 
 ## Access
 
-For a hosted operator instance, set `NEXT_PUBLIC_NEON_AUTH_URL` and `NEON_AUTH_SECRET` using a strong secret (at least 32 characters) supplied by your secret manager. The application uses Neon Auth for session management. All pages and API routes pass through the same middleware. The application fails closed at startup without the secret. This is a single-operator environment and is not designed for multi-tenant isolation.
+For a standalone hosted operator instance, set `NEXT_PUBLIC_NEON_AUTH_URL` and `NEON_AUTH_SECRET` using a strong secret (at least 32 characters) supplied by your secret manager. The application uses Neon Auth, not HTTP Basic auth. Outside Sites, auth initialization rejects a missing secret. Signed-out workspace pages and APIs redirect to `/login`. Auth endpoints are passed through, except public signup is denied; Tools/MCP endpoints instead require the server-side machine bearer key.
+
+`FACTORY_HOST=sites` deliberately bypasses application session authentication and is permitted only behind a separately verified owner-private platform gate. It must never be set on an exposed standalone deployment. Neither `FACTORY_ACCESS_PASSWORD` nor `FACTORY_LOCAL_ONLY` implements access control. A Neon session alone does not restrict the shared workspace to its designated operator: provider signup, existing accounts, and operator authorization remain launch gates. See [launch verification](LAUNCH-GATE-VERIFICATION.md).
 
 ## Public-site scan
 

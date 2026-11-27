@@ -22,17 +22,17 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3001. Three fictional projects seed automatically on first access. New projects and edits persist across refreshes and restarts in `.factory-data/workspace.json`. No database or AI key is needed for mock mode.
+Use the loopback URL printed by the dev server (the unmanaged Vinext command requests port 5173). Three fictional projects seed on first access. Local factory storage uses `.factory-data/workspace.json` only when neither Neon nor D1 is selected. Campaign APIs require D1. AI calls require a server-side key; missing credentials never authorize fabricated AI output.
 
 ```bash
 npm test
 npm run lint
 npm run build
-# For a loopback-only production smoke test:
-FACTORY_LOCAL_ONLY=true npm start
+# Next.js build verification is separate from the Worker/Vinext build:
+npm run build:next
 ```
 
-For a hosted single-operator instance, use a durable disk and set `FACTORY_ACCESS_PASSWORD` in the host's secret manager. Sign in as `operator`. Without a password the production server fails closed. Use HTTPS. Do not set the local-only override on an exposed host.
+For a standalone deployment, configure Neon Auth and durable storage as described in [the v1 handoff](docs/V1-RELEASE.md). The former `FACTORY_ACCESS_PASSWORD`/`operator` instructions do not describe the current authentication code. Do not expose a deployment until provider signup is disabled, operator-only authorization is enforced, and the deployed access controls have been verified. `FACTORY_HOST=sites` bypasses application authentication and is only appropriate behind a verified private Sites access gate.
 
 ## What works
 
@@ -73,7 +73,7 @@ For a hosted single-operator instance, use a durable disk and set `FACTORY_ACCES
 
 ## Practical limits
 
-This is a functional single-operator MVP with mock generation and integrations. It is not a verified multi-tenant production service. The disk repository requires a single writer process; deploy behind private access on a durable volume. The included database schema is a future integration artifact, not a running database connection. Automated claim checks are a first pass and cannot establish factual entailment; operator fact review is required.
+This is a single-operator MVP, not a verified multi-tenant production service. The filesystem repository is local-development/test only and now rejects production, Sites, and Vercel use. Configure Neon for standalone factory persistence; campaign APIs still require D1 and therefore are not a drop-in Vercel deployment. `FACTORY_LOCAL_ONLY` is not an access control and is not read by the app. Automated claim checks cannot establish factual entailment; operator fact review is required. See [the launch gate verification record](docs/LAUNCH-GATE-VERIFICATION.md) for verified evidence and open stop-ship items.
 
 Public scanning does not execute JavaScript, follow redirects or inspect protected/GBP/social content. Network-dependent scan success depends on the host. Make exports are implementation specifications, not native import-tested blueprints. Google Docs, Drive and Notion delivery are mock adapters. PDF output uses the browser print dialog. No live deployment or external business-system mutation is implied by an approved module.
 
