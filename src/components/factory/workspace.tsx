@@ -38,6 +38,7 @@ import { completion } from "@/lib/factory/model";
 import { assetIssues } from "@/lib/factory/validation";
 import { Editor } from "./editor";
 import { Intake } from "./intake";
+import { ComposioDeliveryPanel, ComposioSettingsPanel } from "./composio-panel";
 const TITLES: Record<string, [string, string]> = {
   intelligence: [
     "Business intelligence",
@@ -438,37 +439,11 @@ export function Workspace({
       )}
       {section === "settings" && (
         <>
-          <section className="panel">
-            <div className="section-heading">
-              <h2>Integration adapters</h2>
-              <span className="status draft">Mock mode</span>
-            </div>
-            <div className="integration-grid">
-              {[
-                "HubSpot",
-                "Google Drive",
-                "Google Docs",
-                "Notion",
-                "Make",
-                "n8n",
-                "Zapier",
-              ].map((name) => (
-                <div className="integration-card" key={name}>
-                  <span className="integration-monogram">{name[0]}</span>
-                  <h3>{name}</h3>
-                  <span className="status draft">Not connected in app</span>
-                  <p>
-                    Prepare a reviewed payload. Configure credentials on the
-                    server through a managed connection.
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
+          <ComposioSettingsPanel />
           <div className="notice">
-            The ChatGPT connectors and this application have separate
-            authorization. Selecting an integration does not connect an account.
-            Live delivery requires server configuration and explicit approval.
+            Composio OAuth connections are stored in your Composio project and
+            never expose provider tokens to the browser. External writes still
+            require payload review and SHA-256 approval in the Export center.
           </div>
           <section className="panel padded">
             <h2>Workspace storage & access</h2>
@@ -1508,14 +1483,7 @@ export function Workspace({
                 ))}
             </div>
           </section>
-          <section className="panel padded">
-            <h2>Google Drive, Google Docs & Notion</h2>
-            <p>
-              Mock adapters prepare delivery payloads. No account is connected
-              to this app. Download the bundle and review the folder manifest
-              before enabling a live delivery adapter.
-            </p>
-          </section>
+          <ComposioDeliveryPanel project={p} />
         </>
       )}
     </div>

@@ -18,11 +18,18 @@ For a standalone hosted operator instance, set `NEXT_PUBLIC_NEON_AUTH_URL` and `
 
 The operator explicitly starts a scan. The scanner accepts one public HTTPS domain, resolves public IPv4 addresses and pins the request to a checked address, rejects credentials and custom ports, does not follow redirects, limits content to 500 KB and limits duration to 10 seconds. It only accepts HTML. Captured text enters the source ledger unapproved. It does not execute JavaScript, scrape protected pages, inspect GBP/socials or fabricate performance observations. Paste an approved source when the page is inaccessible. Network-dependent scan success must be verified in the deployment environment.
 
-## Mock adapters
+## Mock adapters & Composio live delivery
 
-`src/lib/integrations/adapters.ts` exposes `prepare(project)` and `execute(plan)`. Preparation is local. Execution always rejects. Downloaded Make/n8n/Zapier files are implementation specifications, not executable native blueprints. The UI and files identify that distinction.
+`src/lib/integrations/adapters.ts` exposes `mockAdapter` (local preparation only; execution always rejects) and `composioAdapter` for live delivery via the Composio REST API v3 (`src/lib/integrations/composio.ts`) for HubSpot, Google Drive, Google Docs, and Notion. Downloaded Make/n8n/Zapier files remain implementation specifications, not executable native blueprints.
 
-To implement a live connector:
+### Enabling Composio
+
+1. Set `COMPOSIO_API_KEY` on the server (never in client-side env vars or source control). Optionally set `COMPOSIO_USER_ID` (defaults to `single-operator`) and per-toolkit `COMPOSIO_AUTH_CONFIG_*` overrides.
+2. Open **Workspace settings** (`/settings`) and click **Connect via Composio** for HubSpot, Google Drive, Google Docs, or Notion. OAuth tokens remain managed by Composio.
+3. Open a project's **Export center** (`/projects/[id]/export`), select a connected adapter, click **Prepare delivery payload**, review the exact destination, tool slug, JSON payload, and SHA-256 approval hash, then check approval and click **Approve & deliver via Composio**.
+4. The server recomputes the SHA-256 hash over the current project and options before executing; any edit invalidates the approval hash and fails closed (`409`). Secret-like values are blocked before outbound delivery.
+
+To implement additional custom live connectors:
 
 1. Resolve the account, scopes and exact destination using server-held managed credentials.
 2. Validate the submitted schema and source permissions.
