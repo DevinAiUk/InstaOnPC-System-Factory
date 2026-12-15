@@ -16,7 +16,7 @@ permissions:
 jobs:
   capture:
     if: github.actor != 'github-actions[bot]'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -31,9 +31,11 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Start private demo workspace
         run: |
-          npm run dev -- --hostname 127.0.0.1 --port 3001 > /tmp/system-factory.log 2>&1 &
+          # Use only the local worker and its seeded D1 database for these screenshots.
+          printf '%s\n' 'FACTORY_HOST=sites' > .dev.vars
+          FACTORY_HOST=sites ./node_modules/.bin/vite dev --host 127.0.0.1 --port 3001 --strictPort > /tmp/system-factory.log 2>&1 &
           for attempt in {1..60}; do
-            if curl --fail --silent http://127.0.0.1:3001 >/dev/null; then exit 0; fi
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3001/)" = 200 ]; then exit 0; fi
             sleep 1
           done
           cat /tmp/system-factory.log
@@ -42,7 +44,10 @@ jobs:
         run: |
           mkdir -p docs/images/pages
           while IFS='|' read -r name route; do
-            npx playwright screenshot --browser chromium --viewport-size "1440,1200" --full-page               "http://127.0.0.1:3001${route}" "docs/images/pages/${name}.png"
+            url="http://127.0.0.1:3001${route}"
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$url")" = 200
+            npx playwright screenshot --browser chromium --viewport-size "1440,1200" --full-page \
+              "$url" "docs/images/pages/${name}.png"
           done <<'ROUTES'
           01-dashboard|/
           02-projects|/projects
