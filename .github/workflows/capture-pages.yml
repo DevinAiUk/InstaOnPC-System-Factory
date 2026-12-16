@@ -2,6 +2,10 @@ name: Capture page gallery
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/capture-pages.yml"
   push:
     branches: [main]
     paths:
@@ -11,15 +15,17 @@ on:
       - ".github/workflows/capture-pages.yml"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   capture:
     if: github.actor != 'github-actions[bot]'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -31,18 +37,25 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Start private demo workspace
         run: |
-          npm run dev -- --hostname 127.0.0.1 --port 3001 > /tmp/system-factory.log 2>&1 &
+          # Use only the local worker and its seeded D1 database for these screenshots.
+          printf '%s\n' 'FACTORY_HOST=sites' > .dev.vars
+          FACTORY_HOST=sites ./node_modules/.bin/vite dev --host 127.0.0.1 --port 3001 --strictPort > /tmp/system-factory.log 2>&1 &
           for attempt in {1..60}; do
-            if curl --fail --silent http://127.0.0.1:3001 >/dev/null; then exit 0; fi
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3001/)" = 200 ]; then exit 0; fi
             sleep 1
           done
           cat /tmp/system-factory.log
           exit 1
       - name: Capture all application pages
         run: |
-          mkdir -p docs/images/pages
+          mkdir -p page-gallery
           while IFS='|' read -r name route; do
-            npx playwright screenshot --browser chromium --viewport-size "1440,1200" --full-page               "http://127.0.0.1:3001${route}" "docs/images/pages/${name}.png"
+            url="http://127.0.0.1:3001${route}"
+            echo "Capturing $route"
+            status="$(curl -sS -o /dev/null -w '%{http_code}' "$url")"
+            if [ "$status" != 200 ]; then echo "::error::$route returned $status"; exit 1; fi
+            npx playwright screenshot --browser chromium --viewport-size "1440,1200" --full-page \
+              "$url" "page-gallery/${name}.png"
           done <<'ROUTES'
           01-dashboard|/
           02-projects|/projects
@@ -64,11 +77,25 @@ jobs:
           18-export-center|/projects/proj_01/export
           19-workspace-settings|/settings
           ROUTES
-          test "$(find docs/images/pages -name '*.png' | wc -l)" -eq 19
+          test "$(find page-gallery -name '*.png' | wc -l)" -eq 19
       - uses: actions/upload-artifact@v4
         with:
           name: system-factory-page-gallery
-          path: docs/images/pages/*.png
+          path: page-gallery/*.png
+          if-no-files-found: error
+
+  publish:
+    needs: capture
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: system-factory-page-gallery
+          path: docs/images/pages
       - name: Commit refreshed page gallery
         run: |
           git config user.name "github-actions[bot]"
